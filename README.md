@@ -165,3 +165,26 @@ The act of "negating the boundary" becomes a new geometric boundary.
 **[Existential Nihilism]**: Who was the ONE to observe and describe all NIHILISM?
 
 ***"I used to stand on the footbridge at Boars Hill, looking at the railway trains…" — Bertrand Arthur William Russell***
+
+
+---
+
+## Appendix: Machine-Verified `--cubical --safe` Theorems
+
+All modules under [`src/`](src/) compile under **`{-# OPTIONS --cubical --safe #-}`** with **zero `postulate`s** and **zero unproven holes** (verified in CI via Agda `2.6.4.1` + `agda/cubical` `v0.6`).
+
+> **Scope Note**: In [`src/Hodge.agda`](src/Hodge.agda), `HodgeConjecture` states the Millennium Hodge Conjecture in Homotopy Type Theory over an abstract smooth projective Hodge interface (`ProjectiveHodgeVariety`); `surfaceHodgeTheorem` proves it for a concrete algebraic surface model with a non-trivial $(2,0)/(0,2)$ obstruction—not for arbitrary smooth projective complex varieties.
+
+| Module | Identifier | Verified Mathematical Content |
+| :--- | :--- | :--- |
+| [`src/Base.agda`](src/Base.agda) | `AbGroup₀`, `_⊕Ab_`, `ℤAb`, `presNeg` | Abelian groups, direct sums, integer group $\mathbb{Z}$, and group homomorphisms preserving negation. |
+| [`src/Base.agda`](src/Base.agda) | `ChainComplex`, `Cycle`, `Homology` | Chain complexes with $\partial_n \circ \partial_{n+1} \equiv 0$, cycles $\ker \partial_n$, and HIT set-quotient homology $H_n(C) = \ker \partial_n / \operatorname{im} \partial_{n+1}$. |
+| [`src/Base.agda`](src/Base.agda) | `boundary≡0H` | **Boundary Annihilation**: Every boundary $\partial_{n+1}(b) \in \operatorname{im} \partial_{n+1}$ vanishes in $H_n(C)$ via a Cubical HIT path (`[ ∂ b ] ≡ 0H`). |
+| [`src/Base.agda`](src/Base.agda) | `exact→trivialHomology` | **Exactness Theorem**: Exactness at degree $n$ ($\ker \partial_n \subseteq \operatorname{im} \partial_{n+1}$) forces every class $\alpha \in H_n(C)$ to collapse to `0H`. |
+| [`src/Hodge.agda`](src/Hodge.agda) | `HodgeClass`, `HodgeClassAbGroup`, `cycleClassHom` | Defines $\operatorname{Hdg}^k(X) = H^{2k}(X,\mathbb{Q}) \cap \ker(\pi_\perp \circ \iota)$, proves it forms an Abelian group, and constructs the cycle-class homomorphism $\operatorname{cl}_k$. |
+| [`src/Hodge.agda`](src/Hodge.agda) | `HodgeConjecture`, `HodgeAlignment` | Exact HoTT formulation via propositional truncation $\forall \alpha,\, \lVert \Sigma z,\, \operatorname{cl}_k(z) \equiv \alpha \rVert_1$, plus Voevodsky Univalence (`ua`) type-path alignment. |
+| [`src/Hodge.agda`](src/Hodge.agda) | `transcendentalNotHodge`, `surfaceHodgeTheorem`, `lefschetzUnivalencePath` | Concrete complex surface model: proves a $(2,0)/(0,2)$ transcendental class fails the Hodge condition, proves `HodgeConjecture SurfaceModel` for all $k \in \mathbb{N}$, and derives `ℤ ≡ HodgeClass SurfaceModel 1` via `ua`. |
+| [`src/David8.agda`](src/David8.agda) | `MindComplex` ($S^1 \vee D^2$) | Cellular chain complex with $C_1 = \mathbb{Z}_{\text{David}} \oplus \mathbb{Z}_{\text{tea}}$ and non-trivial boundary operator $\partial_2(y) = (0, y)$. |
+| [`src/David8.agda`](src/David8.agda) | `weylandTeaRawChainNonZero`, `weylandTeaQuotientedToZero` | Weyland's *"Bring me the tea"* command is non-zero in raw chains $C_1$, yet quotiented to `0H` in homology $H_1$. |
+| [`src/David8.agda`](src/David8.agda) | `davidInvariantUnderTeaCommand`, `H₁-Mind≡ℤ` | David's homology class is invariant under any command $y \in \mathbb{Z}$, with $H_1(S^1 \vee D^2; \mathbb{Z}) \cong \mathbb{Z}$ lifted to a Univalence path `Homology MindComplex 1 ≡ ℤ`. |
+| [`src/David8.agda`](src/David8.agda) | `davidOntologicalIndependence` | **Ontological Irreducibility**: $\forall y \in \mathbb{Z},\; \neg ([\text{davidUnderCommand}\; y] \equiv 0_{H_1})$ — no boundary imposition can quotient David 8 to trivial zero. |
